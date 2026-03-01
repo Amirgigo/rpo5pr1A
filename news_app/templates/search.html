@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block-content">
+            <h3>Search</h3>
+            <form action="{% url 'search_results' %}" method="get">
+                <label for="text">Введите заголовок или описание новости</label>
+                <input id="text" name="q" type="text" placeholder="Title or Description" required>
+                <button>Search</button>
+            </form>
+        </div>
+        <div class="adv-block-content">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                <img src="https://avatars.mds.yandex.net/get-direct/4885682/ecWOgojGEphukRyOo7473g/y300" alt="">
+                <img src="https://www.bing.com/th/id/OIP.IjSN-QR7wOBl2oZ_Ht-9_wHaHa?w=200&h=200&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block-content">
+            <h3>{{ post.title }}</h3>
+            <p class="mb-15">{{ post.created_at|date:"d.m.Y"}}</p>
+            <img src="{{ post.image_url }}" alt="{{ post.title }}" class="rounded-img" style="max-width: 100%; height: auto;">
+            <p class="mb-15">{{ post.content }}</p>
+            <a href="#">#{{ post.category.name }}</a>
+        </div>
+        
+        <div class="adv-block-content">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                {% for adv in advs %}
+                <img src="{{ adv.image_url }}" alt="{{ adv.name }}" style="max-width: 100%; margin-bottom: 10px;">
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="similar-news" style="margin-top: 50px; padding: 20px;">
+    <h3>Читайте также</h3>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px;">
+        {% for s_post in similar_posts %}
+        <div class="news-card" style="border: 1px solid #eee; padding: 10px; border-radius: 8px;">
+            <a href="{% url 'read_news_page' pk=s_post.pk %}" style="text-decoration: none; color: black;">
+                <img src="{{ s_post.image_url }}" alt="{{ s_post.title }}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+                <h4 style="margin-top: 10px; font-size: 16px;">{{ s_post.title|truncatewords:5 }}</h4>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

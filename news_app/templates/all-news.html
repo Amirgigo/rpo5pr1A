@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}All news{% endblock %}
+
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block-content">
+            <h3>Все новости</h3>
+            {% for post in posts %}
+            <div class="news-block__card">
+                <img src="{{ post.image_url }}" alt=""
+                     class="news-block__img">
+                <div class="news-block__info">
+                    <h4>{{ post.title|truncatewords:7 }}</h4>
+                    <span>{{ post.created_at|date:"d.m.Y" }}</span>
+                    <a href="{% url 'news_by_category' pk=post.category.pk %}">#{{ post.category.name }}</a>
+                    <p>{{ post.content|truncatewords:30 }}</p>
+                    <a href="{% url 'read_news_page' pk=post.pk %}">Читать</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="adv-block-content">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                <img src="https://www.bing.com/th/id/OIP.IjSN-QR7wOBl2oZ_Ht-9_wHaHa?w=200&h=200&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="">
+                <img src="https://www.bing.com/th/id/OIP.IjSN-QR7wOBl2oZ_Ht-9_wHaHa?w=200&h=200&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
