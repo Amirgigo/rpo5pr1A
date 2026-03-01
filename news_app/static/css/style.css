@@ -217,9 +217,7 @@ form button {
 .mb-15 {
     margin-bottom: 15px;
 }
-/* main */
 
-/* footer */
 .footer {
     background-color: var(--dark);
     padding: 85px 0;
@@ -229,4 +227,268 @@ form button {
 .footer a {
     margin-bottom: 21px;
 }
-/* footer */
+
+
+
+@media (max-width: 1200px) {
+    .container {
+        margin-left: 50px;
+        margin-right: 50px;
+    }
+}
+
+
+@media (max-width: 992px) {
+    .container {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+
+    .hot-news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+
+    .news-block .container-fluid {
+        grid-template-columns: 1fr;
+    }
+    
+
+    .news-block__card {
+        grid-template-columns: 1fr;
+    }
+    
+    .news-block__img {
+        width: 100%;
+        height: 200px;
+        border-radius: 30px 30px 0 0;
+    }
+    
+    .news-block__info {
+        border-radius: 0 0 30px 30px;
+    }
+}
+
+/* =========================================
+   Адаптивная верстка и Бургер-меню
+   ========================================= */
+
+/* Стили для бургер-меню (скрыто по умолчанию) */
+.mobile-menu {
+    display: none;
+    background-color: var(--dark);
+    padding: 20px;
+    position: absolute;
+    top: 60px; /* Высота верхней части шапки */
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+.mobile-menu a {
+    color: var(--white);
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+.mobile-menu.active {
+    display: block;
+}
+
+.burger-menu {
+    display: none;
+    cursor: pointer;
+}
+.burger-menu span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+/* Анимация бургера (крестик) */
+.burger-menu.active span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+.burger-menu.active span:nth-child(2) { opacity: 0; }
+.burger-menu.active span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
+/* Медиа-запросы */
+@media (max-width: 1200px) {
+    .container {
+        margin-left: 50px;
+        margin-right: 50px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    /* Делаем сетку свежих новостей в один ряд */
+    .hot-news-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Основной блок новостей: убираем сайдбар, ставим друг под друга */
+    .news-block .container-fluid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Карточки новостей: изображение сверху, текст снизу */
+    .news-block__card {
+        grid-template-columns: 1fr;
+    }
+    .news-block__img {
+        width: 100%;
+        height: 200px;
+        border-radius: 30px 30px 0 0;
+    }
+    .news-block__info {
+        border-radius: 0 0 30px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+    
+    /* Шапка: элементы встают друг под друга */
+    .primary-header .container,
+    .secondary-header .container-fluid,
+    .third-header .container-fluid {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .desktop-nav, .search-link span, .login-btn span, .phone-link span {
+        display: none;
+    }
+    
+    .burger-menu {
+        display: block;
+    }
+    
+    .third-header nav {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    /* Уменьшаем шрифты для мобильных */
+    .hot-news h1, .news-block h3 {
+        font-size: 24px;
+    }
+    
+    .rounded-img {
+        height: 250px;
+    }
+    
+    form button {
+        width: 100%;
+    }
+}
+
+
+
+
+/* =========================================
+   Стили для бургер-меню (Новое)
+   ========================================= */
+
+/* По умолчанию скрываем элементы мобильного меню */
+.burger-menu, .mobile-menu, .burger-menu-categories {
+    display: none;
+}
+
+/* Стили главного бургера */
+.burger-menu {
+    cursor: pointer;
+    z-index: 1001;
+}
+.burger-menu span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+/* Стили главного мобильного меню */
+.mobile-menu {
+    display: none;
+    background-color: var(--dark);
+    position: absolute;
+    top: 60px; /* Настройка высоты */
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px;
+}
+.mobile-menu a {
+    color: var(--white);
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+.mobile-menu.active {
+    display: block;
+}
+
+/* Стили бургера категорий */
+.burger-menu-categories {
+    cursor: pointer;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark);
+}
+.burger-menu-categories span:not(.burger-text) {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--dark);
+    margin: 5px 0;
+    transition: 0.4s;
+}
+.burger-text {
+    font-weight: bold;
+}
+
+/* =========================================
+   Media Queries - Адаптация (Новое)
+   ========================================= */
+@media (max-width: 992px) {
+    /* Показываем главный бургер, скрываем десктопное меню */
+    .burger-menu {
+        display: block;
+    }
+    .primary-header .desktop-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Показываем бургер категорий */
+    .burger-menu-categories {
+        display: flex;
+    }
+    .third-header .category-nav {
+        display: none; /* Скрываем список категорий по умолчанию */
+        flex-direction: column;
+        width: 100%;
+    }
+    .third-header .category-nav.active {
+        display: flex; /* Показываем список при активации */
+    }
+    .third-header .category-nav a {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--grey);
+        width: 100%;
+    }
+}

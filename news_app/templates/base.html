@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
@@ -13,25 +13,35 @@
     <header class="header">
         <div class="primary-header">
             <div class="container">
-                <nav>
+                <nav class="desktop-nav">
                     <a href="{% url 'home_page' %}">Главная</a>
                     <a href="#">О нас</a>
                     <a href="#">FAQ</a>
                     <a href="#">Контакты</a>
                 </nav>
-                <nav>
-                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">
-                        <img src="{% static './img/threads.svg' %}" alt="">
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">
-                        <img src="{% static './img/telegram.svg' %}" alt="">
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">
-                        <img src="{% static './img/instagram.svg' %}" alt="">
-                    </a>
+                
+                <div class="burger-menu" id="burgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <nav class="social-nav">
+                    <a href="#"><img src="{% static './img/threads.svg' %}" alt=""></a>
+                    <a href="#"><img src="{% static './img/telegram.svg' %}" alt=""></a>
+                    <a href="#"><img src="{% static './img/instagram.svg' %}" alt=""></a>
                 </nav>
             </div>
         </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="{% url 'home_page' %}">Главная</a>
+            <a href="#">О нас</a>
+            <a href="#">FAQ</a>
+            <a href="#">Контакты</a>
+            <a href="{% url 'admin:index' %}">Войти</a>
+        </div>
+
         <div class="container">
             <div class="secondary-header">
                 <div class="container-fluid">
@@ -43,7 +53,7 @@
                         <img src="{% static './img/logo.svg' %}" alt="">
                     </a>
                     <a href="#">
-                        <img src="{% static './img/phone.svg' %"} alt="">
+                        <img src="{% static './img/phone.svg' %}" alt="">
                         <span>+7 708 202 3886</span>
                     </a>
                 </div>
@@ -52,13 +62,20 @@
         <div class="container">
             <div class="third-header">
                 <div class="container-fluid">
-                    <nav>
+                    <div class="burger-menu-categories" id="burgerMenuCategories">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span class="burger-text">Категории</span>
+                    </div>
+
+                    <nav class="category-nav" id="categoryNav">
                         <a href="{% url 'all_news_page' %}">Все новости</a>
                         {% for category in categories %}
                         <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
                         {% endfor %}
                     </nav>
-                    <a href="{% url 'search_page' %}">
+                    <a href="{% url 'search_page' %}" class="search-link">
                         <img src="{% static './img/search.svg' %}" alt="">
                         <span>Искать</span>
                     </a>
@@ -75,9 +92,28 @@
     <footer class="footer">
         <div class="container">
             <a href="#"><img src="{% static './img/logo-white.svg' %}" alt=""></a>
-            <p>&copy; TOO Qaznews 2026,Все права защищены.</p>
+            <p>&copy; TOO Qaznews 2026, Все права защищены.</p>
         </div>
     </footer>
-</body>
 
+    <script>
+        // Главное меню
+        const burgerMenu = document.getElementById('burgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        burgerMenu.addEventListener('click', () => {
+            burgerMenu.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Меню категорий
+        const burgerMenuCategories = document.getElementById('burgerMenuCategories');
+        const categoryNav = document.getElementById('categoryNav');
+
+        burgerMenuCategories.addEventListener('click', () => {
+            burgerMenuCategories.classList.toggle('active');
+            categoryNav.classList.toggle('active');
+        });
+    </script>
+</body>
 </html>
